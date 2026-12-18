@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CellSim.Cli/CellSim.Cli.csproj" />
+    <Project Path="src/CellSim.Domain/CellSim.Domain.csproj" />
+    <Project Path="src/CellSim.Engine/CellSim.Engine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CellSim.Tests/CellSim.Tests.csproj" />
+  </Folder>
+</Solution>
