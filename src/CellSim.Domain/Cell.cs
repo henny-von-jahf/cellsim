@@ -5,14 +5,14 @@ public class Cell
 {
     public int Id { get; }
     public Position Position { get; }
-    public double TransmittPowerDbm { get; }
+    public double TransmitPowerDbm { get; }
     public int Capacity { get; }
     public int ConnectedUsers { get; private set; }
-    public Cell(int id, Position position, double transmittPowerDbm, int capacity)
+    public Cell(int id, Position position, double transmitPowerDbm, int capacity)
 {
     Id = id;
     Position = position;
-    TransmittPowerDbm = transmittPowerDbm;
+    TransmitPowerDbm = transmitPowerDbm;
     Capacity = capacity;
 }
 
@@ -29,5 +29,7 @@ public bool TryConnect()
     {
         if (ConnectedUsers > 0) ConnectedUsers--;
     }
+
+    
 }
 
