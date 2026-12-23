@@ -31,6 +31,55 @@ public class Simulator
         _maxStep = maxStep;
         _random = new Random(seed);
     }
-    
 
-} 
+    private void MoveRandomly(UserEquipment ue)
+    {
+        double dx = (_random.NextDouble() * 2 - 1) * _maxStep;
+        double dy = (_random.NextDouble() * 2 - 1) * _maxStep;
+
+        double newX = Math.Clamp(ue.Position.X + dx, 0, _areaSize);
+        double newY = Math.Clamp(ue.Position.Y + dy, 0, _areaSize);
+
+        ue.MoveTo(new Position(newX, newY));
+    }
+     
+
+public void Step()
+    {
+        foreach (var ue in _users)
+        {
+            MoveRandomly(ue); 
+            UpdateConnection(ue);
+        }
+    }
+
+    private void UpdateConnection(UserEquipment ue)
+    {
+        Cell best = _cells
+        .OrderByDescending(c => _signalModel.ReceivedPowerDbm(c, ue.Position))
+        .First();
+
+        if (ue.ServingCell == null)
+        {
+            if (best.TryConnect())
+            ue.AttachTo(best); 
+            else
+            DroppedCalls++;
+            return;
+        }
+
+        if (best == ue.ServingCell) return; 
+
+        double currentSignal = _signalModel.ReceivedPowerDbm(ue.ServingCell, ue.Position);
+        double bestSignal = _signalModel.ReceivedPowerDbm(best, ue.Position);
+
+        if (!_handoverPolicy.ShouldHandover(currentSignal, bestSignal)) return; 
+
+        if (best.TryConnect())
+        {
+       ue.ServingCell.Disconnect(); 
+       ue.AttachTo(best);
+       Handovers++;
+        }
+    }
+}
